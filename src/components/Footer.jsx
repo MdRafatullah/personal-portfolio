@@ -1,74 +1,59 @@
-import { ArrowUp, Mail, Phone, MapPin, Linkedin, Globe, FileText } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { profile } from "../data.js";
 
 function Footer({ onOpenCV }) {
   return (
-    <footer className="border-t border-slate-200/80 bg-white/40 px-5 py-12 dark:border-slate-800/80 dark:bg-slate-950/40 sm:px-8 lg:px-12 print:hidden">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-8 border-b border-slate-200/80 dark:border-slate-800/80">
+    <footer className="border-t border-hairline bg-surface px-4 py-12 sm:px-6 lg:px-8 print:hidden">
+      <div className="mx-auto max-w-6xl">
+        <div className="flex flex-col gap-6 md:flex-row md:items-baseline md:justify-between pb-8 border-b border-hairline">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="grid h-7 w-7 place-items-center rounded-lg bg-blue-600 text-xs font-bold text-white">
-                {profile.initials}
-              </span>
-              <span className="font-bold text-slate-900 dark:text-white">{profile.name}</span>
-            </div>
-            <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 max-w-md">
-              Finance Intern & BBA Final Year Candidate at Jagannath University. Specialized in DCF Valuation, Financial Modeling, Power BI Dashboards, and SQL.
-            </p>
+            <p className="text-base font-medium text-ink">{profile.name}</p>
+            <p className="mt-1 text-sm text-ink-secondary">{profile.title}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-6 text-sm text-ink-secondary">
             <button
+              type="button"
               onClick={onOpenCV}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 shadow-sm transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="transition-colors duration-150 hover:text-ink"
             >
-              <FileText className="h-3.5 w-3.5 text-blue-500" />
-              Interactive CV
+              Resume
             </button>
+            <a
+              href={`mailto:${profile.email}`}
+              className="transition-colors duration-150 hover:text-ink"
+            >
+              Email
+            </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-              title="LinkedIn"
+              className="transition-colors duration-150 hover:text-ink"
             >
-              <Linkedin className="h-4 w-4" />
+              LinkedIn
             </a>
             <a
-              href={profile.github}
+              href={profile.website}
               target="_blank"
               rel="noreferrer"
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-              title="GitHub"
+              className="transition-colors duration-150 hover:text-ink"
             >
-              <Globe className="h-4 w-4" />
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-              title="Email"
-            >
-              <Mail className="h-4 w-4" />
-            </a>
-            <a
-              href={`tel:${profile.phone}`}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
-              title="Phone"
-            >
-              <Phone className="h-4 w-4" />
+              {profile.websiteLabel}
             </a>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-          <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+        <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-xs text-ink-muted">
+          <p>
+            {profile.fullLocation} · {profile.subtitle}
+          </p>
           <a
             href="#home"
-            className="inline-flex items-center gap-1.5 font-medium text-slate-600 transition hover:text-blue-600 dark:text-slate-300"
+            className="inline-flex items-center gap-1.5 text-ink-secondary transition-colors duration-150 hover:text-ink"
           >
-            Back to top
-            <ArrowUp className="h-3.5 w-3.5" />
+            <span>Back to top</span>
+            <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} />
           </a>
         </div>
       </div>

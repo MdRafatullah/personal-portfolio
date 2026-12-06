@@ -1,4 +1,4 @@
-import { X, ExternalLink, Mail, CheckCircle2, TrendingUp, ShieldCheck, FileSpreadsheet } from "lucide-react";
+import { X, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 function ProjectModal({ project, isOpen, onClose }) {
@@ -6,139 +6,135 @@ function ProjectModal({ project, isOpen, onClose }) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto print:hidden">
         <motion.div
-          className="fixed inset-0 bg-slate-950/80 backdrop-blur-md"
+          className="fixed inset-0 bg-ink/40 dark:bg-black/70 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           onClick={onClose}
         />
 
         <motion.div
-          className="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl sm:rounded-3xl border border-slate-700/60 bg-slate-900 text-white shadow-2xl z-10 p-4 sm:p-8"
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          className="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-hairline bg-surface p-6 sm:p-8 text-ink shadow-xl"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Header */}
-          <div className="flex items-start justify-between gap-3 border-b border-slate-800 pb-4 sm:pb-5">
+          <div className="flex items-start justify-between gap-4 border-b border-hairline pb-5">
             <div>
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
-                <span className="rounded-full bg-blue-500/20 px-2.5 py-0.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-blue-400 border border-blue-500/30">
-                  {project.category}
-                </span>
-                <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-[10px] sm:text-xs font-medium text-slate-300">
-                  {project.sector}
-                </span>
+              <div className="flex items-center gap-2 font-mono text-xs text-ink-muted">
+                <span>{project.type}</span>
+                <span>·</span>
+                <span className="tabular-nums">{project.year}</span>
               </div>
-              <h2 className="text-xl sm:text-3xl font-bold tracking-tight text-white">
+              <h2
+                id="project-modal-title"
+                className="mt-1.5 font-display text-2xl sm:text-3xl font-normal tracking-tight text-ink"
+              >
                 {project.title}
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-400 font-medium">
-                Focus Organization: <span className="text-emerald-400 font-semibold">{project.company}</span>
-              </p>
+              <p className="mt-1 text-sm text-ink-secondary">{project.company}</p>
             </div>
 
             <button
+              type="button"
               onClick={onClose}
-              className="grid h-9 w-9 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-full bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white transition"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-hairline bg-raised text-ink-secondary transition-colors duration-150 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               aria-label="Close modal"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
           </div>
 
-          {/* Metric Spotlight Banner */}
-          <div className="my-4 sm:my-6 rounded-xl sm:rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-850 to-slate-900/90 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          {/* Content */}
+          <div className="mt-6 space-y-6">
             <div>
-              <p className="text-[10px] sm:text-xs uppercase tracking-widest text-slate-400">Primary Quantitative Benchmark</p>
-              <p className="text-2xl sm:text-3xl font-black text-white mt-0.5 sm:mt-1 bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
-                {project.metric}
-              </p>
-              <p className="text-xs sm:text-sm text-slate-300 mt-0.5">{project.metricLabel}</p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {project.technologies.slice(0, 4).map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-lg border border-slate-700/80 bg-slate-800/60 px-2 py-0.5 text-[10px] sm:text-xs font-medium text-slate-200"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Overview */}
-          <div className="space-y-5 sm:space-y-6 text-slate-300 text-xs sm:text-base leading-relaxed">
-            <div>
-              <h3 className="text-xs sm:text-base font-semibold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
-                <FileSpreadsheet className="h-4 w-4 text-blue-400" />
-                Executive Summary
-              </h3>
-              <p className="text-slate-300 leading-relaxed sm:leading-7 text-xs sm:text-sm">
+              <h3 className="text-sm font-medium text-ink mb-2">Overview</h3>
+              <p className="text-sm leading-relaxed text-ink-secondary">
                 {project.details.overview}
               </p>
             </div>
 
-            {/* Methodology */}
             <div>
-              <h3 className="text-xs sm:text-base font-semibold text-white uppercase tracking-wider mb-2.5 flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-emerald-400" />
-                Analytical & Financial Methodology
-              </h3>
-              <ul className="space-y-2">
+              <h3 className="text-sm font-medium text-ink mb-2.5">Methodology</h3>
+              <ol className="space-y-2.5">
                 {project.details.methodology.map((step, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 rounded-xl bg-slate-800/40 p-2.5 sm:p-3 border border-slate-800/80">
-                    <span className="grid h-5 w-5 sm:h-6 sm:w-6 shrink-0 place-items-center rounded-full bg-blue-500/20 text-[10px] sm:text-xs font-bold text-blue-400">
-                      {idx + 1}
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 rounded-lg border border-hairline bg-raised p-3 text-sm leading-relaxed text-ink-secondary"
+                  >
+                    <span className="font-mono text-xs font-medium text-accent tabular-nums mt-0.5">
+                      0{idx + 1}
                     </span>
-                    <span className="text-xs sm:text-sm text-slate-200 leading-normal sm:leading-6">{step}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium text-ink mb-2.5">Key findings</h3>
+              <ul className="space-y-2">
+                {project.details.keyFindings.map((finding, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-ink"
+                  >
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                    <span>{finding}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Key Findings */}
+            {project.whatItShows && (
+              <div className="rounded-lg border border-hairline bg-raised p-3.5 text-sm text-ink-secondary">
+                <span className="font-medium text-ink">What it shows: </span>
+                {project.whatItShows}
+              </div>
+            )}
+
             <div>
-              <h3 className="text-xs sm:text-base font-semibold text-white uppercase tracking-wider mb-2.5 flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-amber-400" />
-                Strategic Insights & Key Findings
-              </h3>
-              <div className="space-y-2">
-                {project.details.keyFindings.map((finding, idx) => (
-                  <div key={idx} className="flex items-start gap-2.5 rounded-xl bg-emerald-950/20 border border-emerald-900/40 p-2.5 sm:p-3">
-                    <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400 shrink-0 mt-0.5" />
-                    <span className="text-xs sm:text-sm text-emerald-200 leading-normal sm:leading-6">{finding}</span>
-                  </div>
+              <h3 className="text-sm font-medium text-ink mb-2">Tools applied</h3>
+              <div className="flex flex-wrap gap-1.5">
+                {project.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded-md border border-hairline bg-raised px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                  >
+                    {tool}
+                  </span>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Footer CTAs */}
-          <div className="mt-6 pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <p className="text-[11px] sm:text-xs text-slate-400 text-center sm:text-left">
-              Need model documentation or presentation slides?
-            </p>
-            <div className="flex items-center gap-2 w-full sm:w-auto">
-              <a
-                href={project.liveUrl}
-                className="inline-flex flex-1 sm:flex-none items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 px-4 py-2 text-xs font-semibold text-white shadow-lg transition"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                {project.liveLabel}
-              </a>
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 px-3.5 py-2 text-xs font-medium text-slate-300 transition"
-              >
-                Close
-              </button>
-            </div>
+          {/* Footer Actions */}
+          <div className="mt-8 pt-5 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-3">
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-accent px-5 text-sm font-medium text-white dark:bg-ink dark:text-page transition-colors duration-150 hover:opacity-90"
+            >
+              <span>{project.liveLabel}</span>
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </a>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="inline-flex h-10 w-full sm:w-auto items-center justify-center rounded-lg border border-hairline bg-raised px-5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-page"
+            >
+              Close
+            </button>
           </div>
         </motion.div>
       </div>

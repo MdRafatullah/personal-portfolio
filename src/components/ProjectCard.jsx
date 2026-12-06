@@ -1,163 +1,243 @@
-import { ExternalLink, CheckCircle2, FileText } from "lucide-react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight, FileText } from "lucide-react";
 
-const projectGradients = {
-  "robi-axiata-valuation": {
-    className: "from-red-600 via-rose-600 to-amber-600",
-    style: { background: "linear-gradient(135deg, #dc2626 0%, #e11d48 50%, #d97706 100%)" }
-  },
-  "fabrilife-market-analysis": {
-    className: "from-emerald-600 via-teal-600 to-cyan-600",
-    style: { background: "linear-gradient(135deg, #059669 0%, #0d9488 50%, #0891b2 100%)" }
-  },
-  "powerbi-executive-dashboard": {
-    className: "from-blue-600 via-indigo-600 to-sky-500",
-    style: { background: "linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #0284c7 100%)" }
-  },
-  "financial-modeling-toolkit": {
-    className: "from-indigo-600 via-purple-600 to-blue-600",
-    style: { background: "linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #2563eb 100%)" }
-  }
-};
-
-function ProjectCard({ project, index, onOpenDetails }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [5, -5]), {
-    stiffness: 280,
-    damping: 28
-  });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-5, 5]), {
-    stiffness: 280,
-    damping: 28
-  });
-
-  const handleMouseMove = (event) => {
-    // Only apply tilt on mouse devices, not touch
-    if (window.matchMedia("(pointer: fine)").matches) {
-      const rect = event.currentTarget.getBoundingClientRect();
-      x.set((event.clientX - rect.left) / rect.width - 0.5);
-      y.set((event.clientY - rect.top) / rect.height - 0.5);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  const gradientConfig = projectGradients[project.id] || {
-    className: project.accent || "from-blue-600 via-indigo-600 to-sky-500",
-    style: { background: "linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #0284c7 100%)" }
-  };
+function ValuationChart({ chart }) {
+  const maxPrice = 50;
+  const dsePercent = Math.round((chart.dsePrice / maxPrice) * 100);
+  const dcfPercent = Math.round((chart.dcfPrice / maxPrice) * 100);
 
   return (
-    <motion.article
-      className="group relative flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-xl transition duration-300 hover:border-blue-500/50 hover:shadow-xl dark:border-slate-800/80 dark:bg-slate-900/85 sm:p-6"
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.07 }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div>
-        {/* Top Banner with Vibrant Gradient & Bulletproof Fallback */}
-        <div
-          className={`relative min-h-[8.5rem] overflow-hidden rounded-2xl bg-gradient-to-br ${gradientConfig.className} p-4 text-white shadow-md sm:min-h-36 sm:p-5`}
-          style={{ ...gradientConfig.style, transform: "translateZ(20px)" }}
-        >
-          {/* Subtle Decorative Elements */}
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_40%)]" />
-          <div className="pointer-events-none absolute -bottom-8 -right-8 h-32 w-32 rounded-full border border-white/20" />
+    <div className="rounded-xl border border-hairline bg-raised p-4">
+      <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-hairline">
+        <span className="text-xs text-ink-secondary">Equity valuation vs market price</span>
+        <span className="font-mono text-xs font-medium text-accent tabular-nums text-right">
+          {chart.upsideLabel}
+        </span>
+      </div>
 
-          <div className="relative flex h-full flex-col justify-between">
-            <div className="flex flex-wrap items-center justify-between gap-1.5">
-              <span className="rounded-full bg-white/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm sm:px-3 sm:py-1">
-                {project.badge}
-              </span>
-              <span className="text-[11px] font-semibold text-white/90 sm:text-xs">
-                {project.sector}
-              </span>
-            </div>
-
-            <div className="mt-3 sm:mt-4">
-              <p className="text-2xl font-black tracking-tight drop-shadow-sm sm:text-4xl">
-                {project.metric}
-              </p>
-              <p className="mt-0.5 text-[11px] font-medium text-white/90 line-clamp-1 sm:text-xs">
-                {project.metricLabel}
-              </p>
-            </div>
+      {/* Price Comparison Bars */}
+      <div className="mt-4 space-y-3">
+        <div>
+          <div className="flex items-baseline justify-between text-xs mb-1.5">
+            <span className="text-ink font-medium">DCF estimate ({chart.horizon})</span>
+            <span className="font-mono font-medium text-ink tabular-nums">
+              Tk {chart.dcfPrice.toFixed(2)}
+            </span>
+          </div>
+          <div className="h-2.5 w-full rounded bg-page border border-hairline overflow-hidden">
+            <div
+              className="h-full rounded-l bg-accent"
+              style={{ width: `${dcfPercent}%` }}
+            />
           </div>
         </div>
 
-        {/* Content Body */}
-        <div className="mt-4 sm:mt-5" style={{ transform: "translateZ(12px)" }}>
-          <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] sm:text-xs text-blue-600 dark:text-blue-400 font-bold mb-1">
-            <span>{project.company}</span>
-            <span className="text-slate-500 dark:text-slate-400 font-normal sm:font-medium">
-              {project.category}
+        <div>
+          <div className="flex items-baseline justify-between text-xs mb-1.5">
+            <span className="text-ink-secondary">DSE market price</span>
+            <span className="font-mono text-ink-secondary tabular-nums">
+              Tk {chart.dsePrice.toFixed(2)}
             </span>
           </div>
-
-          <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white sm:text-xl">
-            {project.title}
-          </h3>
-
-          <p className="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed sm:text-sm">
-            {project.summary}
-          </p>
-
-          {/* Bullet Points from CV */}
-          <div className="mt-3.5 space-y-1.5 border-t border-slate-100 pt-3 dark:border-slate-800">
-            {project.bulletPoints.map((point, i) => (
-              <div key={i} className="flex items-start gap-2 text-[11px] sm:text-xs text-slate-600 dark:text-slate-300 leading-5">
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-500 mt-0.5" />
-                <span>{point}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Technologies / Methodologies */}
-          <div className="mt-3.5 flex flex-wrap gap-1 sm:gap-1.5">
-            {project.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-md border border-slate-200 bg-slate-100/90 px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-slate-700 dark:border-slate-800 dark:bg-slate-800/90 dark:text-slate-300"
-              >
-                {tech}
-              </span>
-            ))}
+          <div className="h-2.5 w-full rounded bg-page border border-hairline overflow-hidden">
+            <div
+              className="h-full rounded-l bg-ink-muted/50"
+              style={{ width: `${dsePercent}%` }}
+            />
           </div>
         </div>
       </div>
 
-      {/* Action Footer with Mobile Touch Optimization */}
-      <div
-        className="mt-5 flex items-center gap-2 pt-3.5 border-t border-slate-100 dark:border-slate-800"
-        style={{ transform: "translateZ(15px)" }}
-      >
+      {/* Monte Carlo Variance Share */}
+      <div className="mt-4 pt-3 border-t border-hairline">
+        <div className="flex items-baseline justify-between text-xs mb-1.5">
+          <span className="text-ink-secondary">Monte Carlo variance attribution</span>
+          <span className="font-mono text-ink tabular-nums">
+            WACC {chart.waccVarianceShare}%
+          </span>
+        </div>
+        <div className="flex h-2 w-full rounded overflow-hidden bg-page border border-hairline">
+          <div
+            className="h-full bg-accent"
+            style={{ width: `${chart.waccVarianceShare}%` }}
+            title={`WACC accounts for ${chart.waccVarianceShare}% of valuation variance`}
+          />
+          <div
+            className="h-full bg-ink-muted/25"
+            style={{ width: `${100 - chart.waccVarianceShare}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Model Parameters Row */}
+      <div className="mt-3 pt-3 border-t border-hairline grid grid-cols-3 gap-2">
+        <div>
+          <span className="block text-[11px] text-ink-muted">WACC</span>
+          <span className="font-mono text-xs font-medium text-ink tabular-nums">{chart.wacc}</span>
+        </div>
+        <div>
+          <span className="block text-[11px] text-ink-muted">Terminal growth</span>
+          <span className="font-mono text-xs font-medium text-ink tabular-nums">
+            {chart.terminalGrowth}
+          </span>
+        </div>
+        <div>
+          <span className="block text-[11px] text-ink-muted">Simulations</span>
+          <span className="font-mono text-xs font-medium text-ink tabular-nums">{chart.trials}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DashboardChart({ chart }) {
+  return (
+    <div className="rounded-xl border border-hairline bg-raised p-4">
+      <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-hairline">
+        <span className="text-xs text-ink-secondary">Commercial performance summary</span>
+        <span className="font-mono text-xs font-medium text-accent tabular-nums text-right">
+          {chart.growth} ({chart.growthPeriod})
+        </span>
+      </div>
+
+      {/* KPI Figures Grid */}
+      <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="rounded-lg border border-hairline bg-surface p-3">
+          <span className="block text-[11px] text-ink-muted">Total sales</span>
+          <span className="mt-1 block font-mono text-lg font-medium text-ink tabular-nums">
+            {chart.sales}
+          </span>
+        </div>
+        <div className="rounded-lg border border-hairline bg-surface p-3">
+          <span className="block text-[11px] text-ink-muted">Total profit</span>
+          <span className="mt-1 block font-mono text-lg font-medium text-ink tabular-nums">
+            {chart.profit}
+          </span>
+        </div>
+        <div className="rounded-lg border border-hairline bg-surface p-3">
+          <span className="block text-[11px] text-ink-muted">Sales growth</span>
+          <span className="mt-1 block font-mono text-lg font-medium text-accent tabular-nums">
+            {chart.growth}
+          </span>
+        </div>
+      </div>
+
+      {/* Regional Share Bar */}
+      <div className="mt-4 pt-3 border-t border-hairline">
+        <div className="flex items-baseline justify-between text-xs mb-1.5">
+          <span className="text-ink-secondary">Regional contribution (West leads)</span>
+          <span className="font-mono text-ink tabular-nums">
+            West {chart.westShare}%
+          </span>
+        </div>
+        <div className="flex h-2.5 w-full rounded overflow-hidden bg-page border border-hairline">
+          <div
+            className="h-full bg-accent"
+            style={{ width: `${chart.westShare}%` }}
+            title={`West region accounts for ${chart.westShare}% of total sales`}
+          />
+          <div
+            className="h-full bg-ink-muted/25"
+            style={{ width: `${100 - chart.westShare}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Dimensions Coverage */}
+      <div className="mt-3 pt-3 border-t border-hairline flex flex-wrap items-baseline justify-between gap-2 text-xs">
+        <span className="text-ink-muted">
+          Sliced across {chart.dimensions.join(", ").toLowerCase()}
+        </span>
+        <span className="font-mono text-ink-secondary tabular-nums">
+          {chart.visualCount} visuals
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ project, onOpenDetails }) {
+  return (
+    <article className="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6">
+      <div>
+        {/* Data Visual Moment */}
+        {project.chart.kind === "valuation" ? (
+          <ValuationChart chart={project.chart} />
+        ) : (
+          <DashboardChart chart={project.chart} />
+        )}
+
+        {/* Project Header & Meta */}
+        <div className="mt-5 flex items-baseline justify-between gap-3">
+          <span className="text-xs text-ink-secondary">{project.type}</span>
+          <span className="font-mono text-xs text-ink-muted tabular-nums">{project.year}</span>
+        </div>
+
+        <h3 className="mt-1.5 font-display text-2xl font-normal tracking-tight text-ink">
+          {project.title}
+        </h3>
+
+        {project.summary && (
+          <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+            {project.summary}
+          </p>
+        )}
+
+        {/* Bullet Points */}
+        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-secondary">
+          {project.bulletPoints.map((point, index) => (
+            <li key={index} className="flex items-start gap-2.5">
+              <span
+                className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+                aria-hidden="true"
+              />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+
+        {/* What It Shows */}
+        {project.whatItShows && (
+          <p className="mt-4 pt-3 border-t border-hairline text-xs leading-relaxed text-ink-secondary">
+            <span className="font-medium text-ink">What it shows: </span>
+            {project.whatItShows}
+          </p>
+        )}
+
+        {/* Tools */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.tools.map((tool) => (
+            <span
+              key={tool}
+              className="rounded-md border border-hairline bg-raised px-2 py-0.5 font-mono text-xs text-ink-secondary"
+            >
+              {tool}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className="mt-6 flex items-center gap-3 pt-4 border-t border-hairline">
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-medium text-white dark:bg-ink dark:text-page transition-colors duration-150 hover:opacity-90 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <span>{project.liveLabel}</span>
+          <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+        </a>
+
         <button
           type="button"
           onClick={() => onOpenDetails(project)}
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-blue-600 active:scale-[0.98] dark:bg-white dark:text-slate-950 dark:hover:bg-blue-400 dark:hover:text-white"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-hairline bg-raised px-4 text-sm font-medium text-ink transition-colors duration-150 hover:bg-page active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          <FileText className="h-3.5 w-3.5" />
-          Methodology Breakdown
+          <FileText className="h-4 w-4 text-ink-secondary" strokeWidth={1.5} />
+          <span>Details</span>
         </button>
-
-        <a
-          href={project.liveUrl}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-800/90 dark:text-slate-300 dark:hover:text-blue-400"
-          title={project.liveLabel}
-          aria-label={project.liveLabel}
-        >
-          <ExternalLink className="h-3.5 w-3.5" />
-        </a>
       </div>
-    </motion.article>
+    </article>
   );
 }
 

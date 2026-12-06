@@ -1,389 +1,352 @@
 export const navItems = [
-  { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "projects", label: "Valuation & Projects" },
-  { id: "competencies", label: "Competencies" },
-  { id: "education", label: "Education & Certifications" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "competencies", label: "Skills" },
+  { id: "education", label: "Education" },
   { id: "contact", label: "Contact" }
 ];
 
 export const profile = {
-  name: "MD RAFATULLAH",
-  initials: "MR",
-  title: "Finance Intern | BBA Final Year Candidate",
-  subtitle: "Department of Finance, Jagannath University",
-  location: "Shaympur, Dhaka-1203, Bangladesh",
+  name: "MD Rafatullah",
+  cvName: "MD RAFATULLAH",
+  title: "Finance | Data Analysis | Digital Marketing",
+  cvTitle: "Finance | Excel & Power BI | Data Analysis",
+  subtitle: "Jagannath University, Dhaka · BBA in Finance",
+  location: "Dhaka, Bangladesh",
+  fullLocation: "Shyampur, Dhaka-1203, Bangladesh",
+  cvLocation: "Shyampur, Dhaka-1203",
   email: "rafatullah.r.h@gmail.com",
-  phone: "+8801882222669",
-  linkedin: "https://linkedin.com/in/mdrafatullah",
-  github: "https://mdrafatullah.github.io",
-  avatar: "rafatullah-cover.jpeg",
-  photo: "rafatullah-cover.jpeg",
-  coverImage: "rafatullah-cover.jpeg",
-  cvPhoto: "rafatullah-photo.png",
+  phone: "+880 1882222669",
+  phoneHref: "+8801882222669",
+  linkedin: "https://www.linkedin.com/in/mdrafatullah/",
+  linkedinLabel: "linkedin.com/in/mdrafatullah",
+  website: "https://mdrafatullah.vercel.app/",
+  websiteLabel: "mdrafatullah.vercel.app",
+  portrait: "rafatullah-portrait.jpg",
+  cvPhoto: "rafatullah-cv-photo.jpg",
+  cvPdf: "Md-Rafatullah-CV.pdf",
+  heroHeadline: "I turn data into decisions and ideas into online results",
+  heroIntro:
+    "Hi, I’m Rafatullah. I turn data into decisions and ideas into online results. Final-year BBA Finance student, Power BI and Excel builder, and co-founder of an online handcrafted products brand.",
   careerObjective:
-    "Seeking a 3-month mandatory finance internship to build on foundational skills in Financial Modeling, DCF Valuation, and Business Reporting. Final-year BBA Finance student at Jagannath University with working familiarity in Excel, Power BI, SQL, and Python. Eager to support financial analysis, data preparation, and reporting workflows while gaining hands-on corporate experience under senior guidance.",
-  tagline:
-    "Final-year BBA Finance candidate with practical expertise in DCF equity valuation, 100K-trial Monte Carlo risk modeling, WACC analysis, and automated business reporting using Power BI, SQL, and Excel.",
-  availability: "Actively Seeking 3-Month Finance Internship",
-  typingWords: [
-    "Finance Intern Candidate",
-    "DCF Equity Valuation Specialist",
-    "Financial Modeling & WACC Analysis",
-    "Power BI & SQL Business Reporting",
-    "BBA Final Year Student @ JnU"
-  ],
-  stats: [
+    "Final-year BBA Finance student at Jagannath University with skills in financial valuation (DCF, WACC, Monte Carlo simulation, ratio analysis) and data reporting tools like Advanced Excel, Power BI, SQL and Python(Basic). Experienced in building real-world financial models and interactive dashboards, with strong teamwork and presentation skills gained through university club leadership. Seeking an internship where I can learn, contribute to financial analysis and reporting, and grow my career.",
+  keyNumbers: [
     {
-      value: "3.35",
-      label: "JnU Versity CGPA",
-      sublabel: "BBA in Finance (2023 - Present)"
+      value: "30,000+",
+      label: "Records entered accurately into Excel"
     },
     {
-      value: "100K",
-      label: "Monte Carlo Trials",
-      sublabel: "Robi Axiata Valuation Model"
+      value: "3,000+",
+      label: "Followers gained from one Facebook ad campaign"
     },
     {
-      value: "7.70%",
-      label: "Calculated WACC",
-      sublabel: "DCF Share Value Modeling"
+      value: "10+",
+      label: "Orders from a single sales ad campaign"
     },
     {
-      value: "5.00",
-      label: "HSC GPA (Golden)",
-      sublabel: "Dhaka College Business Studies"
+      value: "BDT 20,000+",
+      label: "Income earned from product sales"
+    },
+    {
+      value: "13",
+      label: "Visuals in an interactive Power BI dashboard"
+    },
+    {
+      value: "100,000",
+      label: "Monte Carlo trials in a valuation study"
+    },
+    {
+      value: "150+",
+      label: "Students reached at a career summit I helped organize"
+    },
+    {
+      value: "100+",
+      label: "Attendees trained in presentation skills"
     }
-  ]
+  ],
+  aboutParagraphs: [
+    "I am a final-year BBA Finance student at Jagannath University, Dhaka. I enjoy working where business meets data and digital tools: building financial models, creating dashboards that make numbers easy to understand, and growing an online brand from nothing.",
+    "My finance foundation covers valuation (DCF, WACC), risk analysis (Monte Carlo simulation) and ratio analysis. On the data side, I work with Advanced Excel, Power BI, SQL and basic Python. On the digital side, I have trained in digital marketing and AI-assisted content creation, and I apply it in real life by running my own online business page, including Facebook ad campaigns that brought real orders and followers.",
+    "I have also worked part-time as a data entry specialist for a consulting firm, where accuracy and daily reporting were part of the job. Through the Jagannath University Career Club, I helped organize a career summit for 150+ students and trained 100+ attendees in presentation skills.",
+    "I am looking for internship and entry-level opportunities in finance, accounts, data analysis, business analysis and digital marketing, where I can learn fast, work with accuracy and contribute from day one."
+  ],
+  whatIDo: [
+    {
+      area: "Financial analysis",
+      detail: "Valuation models (DCF), sensitivity and risk analysis, ratio analysis and company benchmarking."
+    },
+    {
+      area: "Data analysis and reporting",
+      detail: "Excel analysis, Power BI dashboards, SQL queries and clear, decision-ready reports."
+    },
+    {
+      area: "Digital marketing",
+      detail: "Page setup and optimization, social media channels (Facebook, Instagram, TikTok, YouTube), Facebook ad campaigns and content creation."
+    },
+    {
+      area: "Business operations",
+      detail: "Online business setup, product sourcing, logistics support and accurate record keeping."
+    },
+    {
+      area: "Communication",
+      detail: "Presentations, public speaking, event coordination and report writing."
+    }
+  ],
+  careerGoals:
+    "I want to build my career where finance, data and digital work come together. In the short term, I am looking for an internship or entry-level role in finance and accounts, data and business analysis, or digital marketing. In the long term, I aim to become a business professional who uses data and technology to help organizations make better decisions."
 };
-
-export const competencyCategories = [
-  {
-    category: "Technical Skills",
-    description: "Financial modeling frameworks, databases, and analytics suites",
-    skills: [
-      {
-        name: "Financial Modeling & DCF",
-        level: 90,
-        icon: "Calculator",
-        description: "5-year cash flow forecasting, WACC calculation, terminal value modeling, and equity valuation."
-      },
-      {
-        name: "Microsoft Excel (Advanced)",
-        level: 94,
-        icon: "FileSpreadsheet",
-        description: "Complex formulas (XLOOKUP, INDEX/MATCH), What-If sensitivity tables, DuPont analysis, and data cleanup."
-      },
-      {
-        name: "Microsoft Power BI",
-        level: 88,
-        icon: "BarChart3",
-        description: "Interactive executive dashboards, star-schema data modeling, and automated business KPI reporting."
-      },
-      {
-        name: "SQL & Relational Databases",
-        level: 84,
-        icon: "Database",
-        description: "Writing complex queries, aggregate joins, and structuring business datasets for analysis."
-      },
-      {
-        name: "Python for Analytics",
-        level: 80,
-        icon: "Code",
-        description: "Pandas/NumPy data manipulation, time-series financial analysis, and exploratory statistics."
-      },
-      {
-        name: "Google Data Studio / Looker",
-        level: 82,
-        icon: "PieChart",
-        description: "Custom web-based reporting, automated data sync, and commercial performance tracking."
-      },
-      {
-        name: "MS Office Suite",
-        level: 95,
-        icon: "Layers",
-        description: "PowerPoint pitch decks, professional Word executive documentation, and Outlook communication."
-      }
-    ]
-  },
-  {
-    category: "Soft Skills",
-    description: "Workplace execution, critical reasoning, and team dynamics",
-    skills: [
-      {
-        name: "Analytical Thinking",
-        level: 92,
-        icon: "Brain",
-        description: "Deconstructing complex financial statements, identifying cost drivers, and validating assumptions."
-      },
-      {
-        name: "Collaboration & Teamwork",
-        level: 90,
-        icon: "Users",
-        description: "Cross-functional synergy, collaborative academic projects, and peer problem-solving."
-      },
-      {
-        name: "Business Communication",
-        level: 88,
-        icon: "Sparkles",
-        description: "Translating quantitative model outputs into clear executive summaries and stakeholder slides."
-      },
-      {
-        name: "Time Management",
-        level: 91,
-        icon: "Clock",
-        description: "Structured workflow prioritization, meeting tight project deadlines, and maintaining data precision."
-      },
-      {
-        name: "Quick Learner",
-        level: 94,
-        icon: "Compass",
-        description: "Rapidly mastering new financial toolkits, analytical libraries, and enterprise software."
-      }
-    ]
-  },
-  {
-    category: "Languages",
-    description: "Multilingual capability for regional and international business",
-    skills: [
-      {
-        name: "Bengali",
-        level: 100,
-        proficiency: "Native",
-        icon: "Languages",
-        description: "Native command across verbal, formal business, and technical documentation."
-      },
-      {
-        name: "English",
-        level: 88,
-        proficiency: "Professional Working Proficiency",
-        icon: "Globe",
-        description: "Professional capability in corporate reporting, presentations, and financial analysis."
-      },
-      {
-        name: "Hindi",
-        level: 75,
-        proficiency: "Spoken",
-        icon: "Languages",
-        description: "Comfortable spoken communication for cross-regional business interaction."
-      }
-    ]
-  }
-];
-
-export const focusAreas = [
-  "Discounted Cash Flow (DCF) Equity Valuation",
-  "100,000-Trial Monte Carlo Risk Simulation",
-  "Weighted Average Cost of Capital (7.70% WACC)",
-  "Altman Z-Score Financial Distress Modeling",
-  "Power BI Dashboard Design & Automated ETL",
-  "SQL Relational Queries for Large Business Data",
-  "Unit Economics & Zero-Inventory Working Capital",
-  "Python for Financial Data & Statistical Analysis"
-];
 
 export const projects = [
   {
     id: "robi-axiata-valuation",
     title: "Financial Valuation of Robi Axiata Ltd.",
-    company: "Robi Axiata Ltd.",
-    category: "Equity Valuation & Risk Modeling",
-    badge: "Featured Valuation",
-    sector: "Telecommunications",
-    metric: "7.70% WACC",
-    metricLabel: "100K-Trial Monte Carlo Simulation",
-    accent: "from-red-600 via-rose-600 to-amber-600",
+    type: "Academic research",
+    cvType: "Academic Research",
+    year: "2026",
+    company: "Robi Axiata Ltd. (DSE: ROBI)",
+    liveLabel: "View Model",
+    liveUrl: "https://drive.google.com/drive/folders/176ezG7WLjs-QCvRqtB5HnIRR8vdPXzL9?usp=drive_link",
+    tools: ["Excel", "Crystal Ball", "DCF", "WACC / CAPM", "Monte Carlo simulation"],
+    cvTools: ["Excel", "Crystal Ball", "DCF", "WACC/CAPM", "Monte Carlo Simulation"],
     summary:
-      "Comprehensive equity valuation, 6-year historical financial analysis, bankruptcy probability assessment, and multi-variable risk simulation for one of Bangladesh's leading telecom operators.",
+      "A full valuation study of Robi Axiata Ltd. to estimate its intrinsic value and test how reliable that estimate is.",
     bulletPoints: [
-      "Performed a complete DCF equity valuation, historical financial and bankruptcy analysis, and 100,000-trial Monte Carlo risk modeling for Robi Axiata Ltd.",
-      "Analyzed 6-year financial performance, calculated a 7.70% WACC to model DCF share value, and tested market uncertainty via sensitivity and simulation analysis.",
-      "Evaluated Robi Axiata's intrinsic share price and financial health using 5-year DCF forecasting, Altman Z-scores, and multi-variable risk simulations."
+      "Built a 2025–2030 discounted cash flow (DCF) model with a 7.70% WACC and 3% terminal growth.",
+      "Estimated a value of Tk 43.87 per share, about 35% above the DSE market price of Tk 32.60.",
+      "Ran a 100,000-trial Monte Carlo simulation and found that WACC drives about 84% of the variance in valuation.",
+      "Supported the model with ratio analysis, Altman Z-score and benchmarking against Grameenphone."
     ],
-    technologies: [
-      "DCF Valuation",
-      "Monte Carlo Simulation",
-      "7.70% WACC",
-      "Altman Z-Score",
-      "Excel Modeling",
-      "Sensitivity Matrix"
+    cvBullets: [
+      "Built a 2025–2030 DCF model (7.70% WACC, 3% terminal growth) estimating a value of Tk 43.87 per share, about 35% above the DSE price of Tk 32.60.",
+      "Ran a 100,000-trial Monte Carlo simulation and found WACC drives 84% of valuation variance; supported by ratio analysis, Altman Z-score and Grameenphone benchmarking."
     ],
+    whatItShows: "Financial modeling, risk analysis, research and clear presentation of findings.",
+    chart: {
+      kind: "valuation",
+      dcfPrice: 43.87,
+      dsePrice: 32.6,
+      upsideLabel: "+35% implied upside",
+      wacc: "7.70%",
+      terminalGrowth: "3%",
+      trials: "100,000",
+      waccVarianceShare: 84,
+      horizon: "2025–2030"
+    },
     details: {
       overview:
-        "This project models the intrinsic equity value of Robi Axiata Ltd. by combining rigorous fundamental analysis with probabilistic risk assessment. Using six years of historical audited financial statements, the study projected 5-year Free Cash Flow to Firm (FCFF) and conducted a 100,000-run Monte Carlo simulation to evaluate price distribution under macroeconomic volatility.",
+        "A full valuation study of Robi Axiata Ltd. to estimate its intrinsic value and test how reliable that estimate is.",
       methodology: [
-        "Historical Ratio & Trend Analysis across 6 fiscal years covering EBITDA margin, ROIC, and capital expenditure cycles.",
-        "Cost of Capital (WACC) calculation benchmarked at 7.70%, incorporating country risk premium, beta estimation, and capital structure debt weighting.",
-        "5-Year Free Cash Flow to Firm (FCFF) projections with normalized reinvestment rates and terminal growth assumptions.",
-        "Altman Z-Score computation to assess balance sheet solvency and bankruptcy buffer.",
-        "100,000-iteration Monte Carlo simulation stress-testing revenue growth, subscriber ARPU, and discount rate variance."
+        "Built a 2025–2030 discounted cash flow (DCF) model with a 7.70% WACC and 3% terminal growth.",
+        "Ran a 100,000-trial Monte Carlo simulation in Crystal Ball to measure variance across assumptions.",
+        "Supported the valuation with ratio analysis, Altman Z-score and benchmarking against Grameenphone."
       ],
       keyFindings: [
-        "Determined intrinsic DCF share value and compared against prevailing Dhaka Stock Exchange (DSE) trading levels.",
-        "Sensitivity analysis highlighted that EBITDA margin shifts have 2.3x higher price impact than discount rate fluctuations within +/- 50 bps.",
-        "Altman Z-score positioned Robi in a stable financial safety zone with robust debt-service capability."
+        "Estimated a value of Tk 43.87 per share, about 35% above the DSE market price of Tk 32.60.",
+        "Found that WACC drives about 84% of the variance in valuation across 100,000 simulation trials."
       ]
-    },
-    liveUrl: "mailto:rafatullah.r.h@gmail.com?subject=Inquiry%20regarding%20Robi%20Axiata%20Valuation%20Model",
-    liveLabel: "Request Model & Report",
-    repoUrl: "https://mdrafatullah.github.io"
+    }
   },
   {
-    id: "fabrilife-market-analysis",
-    title: "E-Business Model & Market Analysis of Fabrilife",
-    company: "Fabrilife",
-    category: "Commercial Strategy & Unit Economics",
-    badge: "E-Commerce Strategy",
-    sector: "D2C Apparel & Print-on-Demand",
-    metric: "Zero-Inventory",
-    metricLabel: "Working Capital & Margin Structure",
-    accent: "from-emerald-600 via-teal-600 to-cyan-600",
+    id: "superstore-dashboard",
+    title: "Sales Performance Dashboard (SuperStore)",
+    type: "Power BI project",
+    cvType: "Power BI Project",
+    year: "2026",
+    company: "SuperStore Retail Dataset",
+    liveLabel: "View Dashboard",
+    liveUrl: "https://drive.google.com/drive/folders/1n7P-dCSB_EgPXspeghwBiyeFbDABWqn1?usp=drive_link",
+    tools: ["Power BI", "Excel", "DAX"],
+    cvTools: ["Power BI", "Excel", "DAX"],
     summary:
-      "Strategic evaluation of Fabrilife's print-on-demand e-business model, analyzing creator monetization, supply chain cost drivers, last-mile logistics, and institutional B2B scaling.",
+      "An interactive business dashboard that shows where sales and profit come from and which areas need attention.",
     bulletPoints: [
-      "Evaluated Fabrilife's print-on-demand (POD) revenue model, analyzing gross margin structures, creator commission payouts, and zero-inventory working capital efficiency.",
-      "Analyzed unit economics and operational supply chain risks, identifying critical cost drivers in domestic last-mile logistics partnerships and blank garment sourcing.",
-      "Formulated data-driven strategic recommendations for institutional B2B bulk orders, fulfillment automation, and digital payment scalability."
+      "Analyzed $1.57M in sales and $175K in profit, shown through KPI cards.",
+      "Built 13 visuals across region, segment, category, ship mode and state, with a Region slicer to filter the whole report.",
+      "Found about 80% sales growth from 2019 to 2020, with the West region leading at 33% of total sales."
     ],
-    technologies: [
-      "Unit Economics",
-      "Gross Margin Analysis",
-      "Working Capital",
-      "Supply Chain Risk",
-      "B2B Scalability",
-      "Market Analysis"
+    cvBullets: [
+      "Built an interactive dashboard analyzing $1.57M in sales and $175K in profit, with KPI cards, a Region slicer and 13 visuals across region, segment, category, ship mode and state.",
+      "Identified about 80% sales growth from 2019 to 2020, with the West region leading at 33% of total sales, presented as clear, insight-driven visual reporting."
     ],
+    whatItShows: "Dashboard design, DAX, KPI reporting and data storytelling.",
+    chart: {
+      kind: "dashboard",
+      sales: "$1.57M",
+      profit: "$175K",
+      growth: "+80%",
+      growthPeriod: "2019–2020",
+      westShare: 33,
+      visualCount: 13,
+      dimensions: ["Region", "Segment", "Category", "Ship mode", "State"]
+    },
     details: {
       overview:
-        "An in-depth commercial analysis of Fabrilife's on-demand manufacturing and consumer apparel platform. The study uncovers how a zero-inventory print-on-demand business model minimizes working capital tie-up while managing production bottlenecks and courier fulfillment overheads.",
+        "An interactive business dashboard that shows where sales and profit come from and which areas need attention.",
       methodology: [
-        "Unit economics decomposition across blank garment procurement, direct printing overhead, creator royalties, and courier delivery fee structures.",
-        "Working capital cycle assessment showing how on-demand fulfillment eliminates finished-goods inventory carrying costs.",
-        "Operational supply chain risk auditing: domestic blank fabric volatility, seasonal demand spikes, and courier return/refusal rates (COD risks).",
-        "Formulation of enterprise B2B sales playbook to capture predictable recurring corporate and institutional merchandise revenue."
+        "Analyzed $1.57M in sales and $175K in profit using Excel and custom DAX measures in Power BI.",
+        "Built 13 coordinated visuals across region, segment, category, ship mode and state, connected to a Region slicer."
       ],
       keyFindings: [
-        "Identified last-mile cash-on-delivery (COD) refusal as the single largest operational margin leakage.",
-        "Demonstrated that automated fulfillment routing and tiered B2B corporate contracting can expand blended gross margins by 4.2%."
+        "Found about 80% sales growth from 2019 to 2020 across the sales dataset.",
+        "West region led overall performance at 33% of total sales."
       ]
-    },
-    liveUrl: "mailto:rafatullah.r.h@gmail.com?subject=Inquiry%20regarding%20Fabrilife%20Market%20Analysis",
-    liveLabel: "Discuss Case Study",
-    repoUrl: "https://mdrafatullah.github.io"
+    }
+  }
+];
+
+export const experience = [
+  {
+    role: "Co-Founder",
+    organization: "Ponchogun",
+    subtitle: "Handcrafted products page",
+    location: "Dhaka, Bangladesh (Remote)",
+    cvLocation: "Dhaka (Remote)",
+    period: "Feb 2024 – Present",
+    summary:
+      "Ponchogun is an online page selling handmade and handcrafted products. I co-founded it and handled the setup, technical work, marketing and logistics.",
+    highlights: [
+      "Launched the page from scratch and optimized it for visibility and customer trust.",
+      "Created and optimized the brand’s Instagram, TikTok and YouTube channels and managed digital marketing activities across them.",
+      "Ran Facebook ad campaigns: a sales campaign that brought 10+ orders, and a page-like campaign that gained 3,000+ followers.",
+      "Earned BDT 20,000+ in income through product sales from the page.",
+      "Sourced handcrafted products at the lowest possible cost and provided logistics support for orders."
+    ],
+    cvBullets: [
+      "Launched and manage an online handcrafted products page, handling setup, technical work and logistics, and sourcing products at the lowest possible cost.",
+      "Ran Facebook ad campaigns that brought 10+ orders and 3,000+ followers; earned BDT 20,000+ in income from product sales."
+    ],
+    skillsUsed: [
+      "Digital marketing",
+      "Facebook Ads",
+      "Social media management",
+      "Sourcing",
+      "Logistics",
+      "Business ownership"
+    ]
   },
   {
-    id: "powerbi-executive-dashboard",
-    title: "Business Analytics & Automated Reporting Workflows",
-    company: "HDNB Bootcamp Capstone",
-    category: "Business Intelligence & ETL",
-    badge: "BI & Data Analytics",
-    sector: "Enterprise Analytics",
-    metric: "Interactive BI",
-    metricLabel: "Relational SQL & Automated Dashboards",
-    accent: "from-blue-600 via-indigo-600 to-sky-500",
-    summary:
-      "End-to-end business intelligence pipeline developed during the HDNB Data Analytics Career Bootcamp, transforming raw relational datasets into interactive Power BI executive reporting dashboards.",
-    bulletPoints: [
-      "Built interactive Power BI dashboards, automated reporting workflows, and applied SQL queries to extract and structure large business datasets.",
-      "Designed dynamic DAX measures calculating Year-over-Year (YoY) revenue variance, customer acquisition efficiency, and product segment profitability.",
-      "Engineered automated data refresh pipelines bridging multi-table relational databases and Excel data layers for real-time managerial visibility."
+    role: "Data Entry Specialist",
+    organization: "AQWAM Consultants",
+    subtitle: "Part-time, Hybrid",
+    location: "Dhaka, Bangladesh",
+    cvLocation: "Dhaka (Part-time, Hybrid)",
+    period: "Dec 2023 – Jun 2024",
+    summary: "",
+    highlights: [
+      "Entered data from the property log books of Sheltech, a renowned builders company in Bangladesh, into Excel.",
+      "Completed 30,000+ data entries accurately over 6 to 7 months.",
+      "Reported progress to the supervisor every day."
     ],
-    technologies: [
+    cvBullets: [
+      "Accurately entered 30,000+ records into Excel from the property log books of Sheltech, a renowned builders company in Bangladesh, and reported progress daily to the supervisor."
+    ],
+    skillsUsed: [
+      "Excel",
+      "Accuracy",
+      "Record keeping",
+      "Daily reporting",
+      "Time management"
+    ]
+  }
+];
+
+export const coCurricular = {
+  role: "General Member, Leadership Development Program (LDP)",
+  organization: "Jagannath University Career Club (JnUCC)",
+  period: "2023",
+  initiatives: [
+    {
+      name: "Uplift Your Career 3.0",
+      detail:
+        "Coordinated the logistics of a full-day career summit and liaised with corporate executives, civil service officials and study-abroad specialists to deliver masterclasses for 150+ students."
+    },
+    {
+      name: "Have Power on PowerPoint & Presentation",
+      detail:
+        "Facilitated practical training sessions on executive slide architecture, visual storytelling and public speaking for 100+ attendees."
+    }
+  ]
+};
+
+export const competencies = [
+  {
+    category: "Financial Analysis",
+    cvLine: "DCF valuation, WACC/CAPM, sensitivity analysis, Monte Carlo simulation, ratio analysis, Altman Z-score",
+    items: [
+      "DCF valuation",
+      "WACC / CAPM",
+      "Sensitivity analysis",
+      "Monte Carlo simulation",
+      "Ratio analysis",
+      "Altman Z-score"
+    ]
+  },
+  {
+    category: "Data & Reporting",
+    cvLine: "Advanced Excel, Power BI dashboards, SQL queries, Python (basics, from HDNB bootcamp), data entry, data-driven reporting",
+    items: [
+      "Advanced Excel",
+      "Power BI (DAX, dashboards)",
+      "SQL queries",
+      "Python (basics)",
+      "Data entry",
+      "Data-driven reporting"
+    ]
+  },
+  {
+    category: "Digital Marketing & Content",
+    cvCategory: "Digital & Content",
+    cvLine: "Social media marketing, Facebook Ads, content creation, Canva design",
+    items: [
+      "Social media marketing",
+      "Facebook Ads",
+      "Page and channel optimization",
+      "Content creation",
+      "Canva design",
+      "AI-assisted content writing"
+    ]
+  },
+  {
+    category: "Tools",
+    cvLine: "Microsoft 365 (Excel, PowerPoint), Google Workspace, Power BI, Crystal Ball, AI tools (Gemini, ChatGPT, Claude)",
+    items: [
+      "Microsoft 365 (Word, Excel, PowerPoint)",
+      "Google Workspace",
       "Power BI",
-      "Relational SQL",
-      "DAX Measures",
-      "Automated ETL",
-      "Data Studio",
-      "Excel Automation"
-    ],
-    details: {
-      overview:
-        "Developed as part of the rigorous Human Development Network Bangladesh (HDNB) Data Analytics Career Bootcamp. The project translates raw transactional databases into actionable executive-level decision dashboards.",
-      methodology: [
-        "Structured multi-table star schema models combining sales, inventory, and customer demographic dimensions.",
-        "Wrote complex SQL queries utilizing GROUP BY, window functions, and multi-table JOINs to aggregate millions of transaction records.",
-        "Created dynamic DAX formulas for rolling averages, KPI gauges, and drill-through cohort analysis.",
-        "Streamlined scheduled report delivery to minimize recurring managerial preparation hours."
-      ],
-      keyFindings: [
-        "Automated 80%+ of repetitive manual reporting tasks using SQL extraction and Power BI scheduled refreshes.",
-        "Delivered granular visibility into product-level contribution margins and regional revenue concentrations."
-      ]
-    },
-    liveUrl: "mailto:rafatullah.r.h@gmail.com?subject=Inquiry%20regarding%20Power%20BI%20Dashboards",
-    liveLabel: "Request Dashboard Demo",
-    repoUrl: "https://mdrafatullah.github.io"
+      "Crystal Ball",
+      "AI tools (Gemini, ChatGPT, Claude)"
+    ]
   },
   {
-    id: "financial-modeling-toolkit",
-    title: "Dynamic 3-Statement Modeling & Valuation Suite",
-    company: "Academic & Corporate Finance Practice",
-    category: "Quantitative Financial Analysis",
-    badge: "Financial Engineering",
-    sector: "Corporate Finance",
-    metric: "3-Statement",
-    metricLabel: "Linked Financial Model & Scenario Analysis",
-    accent: "from-violet-600 via-purple-600 to-indigo-600",
-    summary:
-      "Fully integrated 3-statement financial modeling system linking Income Statement, Balance Sheet, and Cash Flow with dynamic scenario managers and capital budgeting evaluation.",
-    bulletPoints: [
-      "Constructed dynamically linked 3-statement financial models with automated circularity checks, debt schedules, and working capital schedules.",
-      "Integrated What-If two-variable sensitivity matrices assessing NPV, IRR, and payback periods across base, upside, and downside economic cases.",
-      "Applied Python for financial data manipulation, exploratory trend visualization, and automated data validation."
-    ],
-    technologies: [
-      "3-Statement Linking",
-      "Scenario Manager",
-      "NPV & IRR",
-      "Python for Analytics",
-      "DuPont Analysis",
-      "Capital Budgeting"
-    ],
-    details: {
-      overview:
-        "A robust financial modeling template built to evaluate corporate investment decisions, M&A viability, and organic growth trajectories under varying interest rate and demand environments.",
-      methodology: [
-        "Full synchronization of operating assumptions, working capital schedules, depreciation waterfalls, and revolving credit facilities.",
-        "Scenario switcher toggling between Base Case, Bull Case, and Bear Case with automatic recalculation of Free Cash Flows.",
-        "DuPont 3-tier and 5-tier decomposition separating operating efficiency, asset productivity, and financial leverage.",
-        "Python automation scripts for batch loading historical income statements and computing statistical metrics."
-      ],
-      keyFindings: [
-        "Provides plug-and-play evaluation for capital expenditure feasibility, ensuring debt covenants remain intact under stress scenarios."
-      ]
-    },
-    liveUrl: "mailto:rafatullah.r.h@gmail.com?subject=Inquiry%20regarding%20Financial%20Modeling%20Toolkit",
-    liveLabel: "Request Financial Model",
-    repoUrl: "https://mdrafatullah.github.io"
+    category: "Languages",
+    cvLine: "Bengali (Native), English (Professional), Hindi (Spoken)",
+    items: [
+      "Bengali (Native)",
+      "English (Professional)",
+      "Hindi (Spoken)"
+    ]
   }
 ];
 
 export const education = [
   {
     institution: "Jagannath University",
+    displayInstitution: "Jagannath University, Dhaka",
     location: "Dhaka, Bangladesh",
     degree: "Bachelor of Business Administration (BBA) in Finance",
-    period: "2023 - Present",
-    status: "Final Year Candidate",
-    result: "3.35 / 4.00 CGPA",
-    highlights: [
-      "Majoring in Corporate Finance, Investment Analysis, Financial Institutions & Markets, and Financial Modeling.",
-      "Conducting extensive real-world company valuations including Robi Axiata Ltd. DCF equity analysis.",
-      "Maintaining strong academic standing (3.35 CGPA) while mastering modern quantitative toolkits (Power BI, SQL, Python)."
-    ]
+    period: "2023 – Present",
+    result: "CGPA: 3.35 / 4.00",
+    cvResult: "CGPA: 3.35/4.00"
   },
   {
     institution: "Dhaka College",
+    displayInstitution: "Dhaka College, Dhaka",
     location: "Dhaka, Bangladesh",
-    degree: "Higher Secondary Certificate (HSC) - Business Studies",
-    period: "2019 - 2020",
-    status: "Completed",
-    result: "5.00 / 5.00 GPA (Golden)",
-    highlights: [
-      "Achieved highest possible grade (GPA 5.00 / 5.00) in Business Studies curriculum.",
-      "Specialized in Accounting, Business Organization & Management, Finance & Banking, and Economics.",
-      "Built a solid foundation in accounting principles, balance sheet mechanics, and commercial law."
-    ]
+    degree: "Higher Secondary Certificate (HSC), Business Studies",
+    period: "2019 – 2020",
+    result: "GPA: 5.00 / 5.00",
+    cvResult: "GPA: 5.00/5.00"
   }
 ];
 
@@ -391,58 +354,72 @@ export const certifications = [
   {
     title: "Data Analytics Career Bootcamp",
     issuer: "Human Development Network Bangladesh (HDNB)",
-    status: "Certified",
-    period: "Completed",
-    badge: "Professional Certification",
-    keyModules: [
-      "Advanced Excel (Modeling, Dynamic Arrays, Financial Functions)",
-      "Microsoft Power BI (Data Modeling, Interactive Dashboards, DAX)",
-      "Relational Databases (SQL Queries, Multi-table Joins, Aggregations)",
-      "Python for Analytics (Pandas, NumPy, Exploratory Data Analysis)",
-      "AI-Driven Workflow Automation (AI tools for accelerated business research)"
-    ],
-    practicalApplication:
-      "Built interactive Power BI dashboards, automated reporting workflows, and applied SQL queries to extract and structure large business datasets."
+    year: "2026",
+    description:
+      "Advanced Excel, Power BI, Looker Studio, SQL and Python, with dashboards and automated reports built from large business datasets.",
+    inCv: true
+  },
+  {
+    title: "Digital Marketing Basic to Advanced",
+    issuer: "SR Dream IT",
+    year: "2025",
+    description:
+      "Organic social media marketing, Canva design, AI-driven content writing, social media management tools, influencer research and email marketing.",
+    inCv: true
+  },
+  {
+    title: "Content Creation & Passive Income with AI",
+    issuer: "Learning Bangladesh",
+    year: "2025",
+    description:
+      "Prompt engineering, AI-assisted content writing, AI image and video tools, Canva and Gamma design, and social media content strategy.",
+    inCv: true
+  },
+  {
+    title: "AI Automation & AI Agents (No Code)",
+    issuer: "Ostad Academy",
+    year: "In progress",
+    description: "",
+    inCv: false
   }
 ];
 
-export const reference = {
-  name: "Sk. Alamgir Hossain",
-  title: "Assistant Professor, Department of Finance",
-  organization: "Jagannath University",
-  email: "alamgir@fin.jnu.ac.bd",
-  phone: "+88 01711246101"
-};
+export const references = [
+  {
+    name: "Dr. Md. Imran Hossain",
+    title: "Associate Professor, Department of Finance, Jagannath University",
+    email: "jnuimran@fin.jnu.ac.bd",
+    phone: "+880 1918-338326",
+    phoneHref: "+8801918338326"
+  },
+  {
+    name: "SK. Alamgir Hossain",
+    title: "Assistant Professor, Department of Finance, Jagannath University",
+    email: "alamgir@fin.jnu.ac.bd",
+    phone: "+88 01711246101",
+    phoneHref: "+8801711246101"
+  }
+];
 
 export const socialLinks = [
   {
     label: "Email",
     value: "rafatullah.r.h@gmail.com",
-    href: "mailto:rafatullah.r.h@gmail.com",
-    icon: "Mail"
+    href: "mailto:rafatullah.r.h@gmail.com"
   },
   {
     label: "Phone",
-    value: "+8801882222669",
-    href: "tel:+8801882222669",
-    icon: "Phone"
+    value: "+880 1882222669",
+    href: "tel:+8801882222669"
   },
   {
     label: "LinkedIn",
     value: "linkedin.com/in/mdrafatullah",
-    href: "https://linkedin.com/in/mdrafatullah",
-    icon: "Linkedin"
+    href: "https://www.linkedin.com/in/mdrafatullah/"
   },
   {
     label: "Portfolio",
-    value: "mdrafatullah.github.io",
-    href: "https://mdrafatullah.github.io",
-    icon: "Globe"
-  },
-  {
-    label: "Location",
-    value: "Shaympur, Dhaka-1203",
-    href: "https://www.google.com/maps/search/Shaympur,+Dhaka-1203",
-    icon: "MapPin"
+    value: "mdrafatullah.vercel.app",
+    href: "https://mdrafatullah.vercel.app/"
   }
 ];
