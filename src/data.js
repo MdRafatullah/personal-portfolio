@@ -11,7 +11,7 @@ export const profile = {
   name: "MD Rafatullah",
   cvName: "MD RAFATULLAH",
   title: "Finance | Data Analysis | Digital Marketing",
-  cvTitle: "Finance | Excel & Power BI | Data Analysis",
+  cvTitle: "Finance | Excel, Power BI & Python | Data Analysis",
   subtitle: "Jagannath University, Dhaka · BBA in Finance",
   location: "Dhaka, Bangladesh",
   fullLocation: "Shyampur, Dhaka-1203, Bangladesh",
@@ -23,6 +23,8 @@ export const profile = {
   linkedinLabel: "linkedin.com/in/mdrafatullah",
   website: "https://mdrafatullah.vercel.app/",
   websiteLabel: "mdrafatullah.vercel.app",
+  github: "https://github.com/MdRafatullah",
+  githubLabel: "github.com/MdRafatullah",
   portrait: "rafatullah-portrait.jpg",
   cvPhoto: "rafatullah-cv-photo.jpg",
   cvPdf: "Md-Rafatullah-CV.pdf",
@@ -30,7 +32,7 @@ export const profile = {
   heroIntro:
     "Hi, I’m Rafatullah. I turn data into decisions and ideas into online results. Final-year BBA Finance student, Power BI and Excel builder, and co-founder of an online handcrafted products brand.",
   careerObjective:
-    "Final-year BBA Finance student at Jagannath University with skills in financial valuation (DCF, WACC, Monte Carlo simulation, ratio analysis) and data reporting tools like Advanced Excel, Power BI, SQL and Python(Basic). Experienced in building real-world financial models and interactive dashboards, with strong teamwork and presentation skills gained through university club leadership. Seeking an internship where I can learn, contribute to financial analysis and reporting, and grow my career.",
+    "Final-year BBA Finance student at Jagannath University with skills in financial valuation (DCF, WACC, Monte Carlo simulation, ratio analysis) and data reporting tools like Advanced Excel, Power BI, SQL and Python (pandas, Plotly, Streamlit). Experienced in building real-world financial models and interactive dashboards, with strong teamwork and presentation skills gained through university club leadership. Seeking an internship where I can learn, contribute to financial analysis and reporting, and grow my career.",
   keyNumbers: [
     {
       value: "30,000+",
@@ -144,6 +146,56 @@ export const projects = [
       keyFindings: [
         "Estimated a value of Tk 43.87 per share, about 35% above the DSE market price of Tk 32.60.",
         "Found that WACC drives about 84% of the variance in valuation across 100,000 simulation trials."
+      ]
+    }
+  },
+  {
+    id: "superstore-profit-analysis",
+    title: "Superstore Profit Analysis (Python & Streamlit)",
+    type: "Python & Streamlit project",
+    cvType: "Python & Streamlit",
+    year: "2026",
+    company: "Sample – Superstore Retail Dataset",
+    liveLabel: "Live App",
+    liveUrl: "https://mdrafatullah-superstore-profit-analysis-app-t7ghoo.streamlit.app/",
+    repoLabel: "GitHub",
+    repoUrl: "https://github.com/MdRafatullah/superstore-profit-analysis",
+    tools: ["Python", "pandas", "Plotly", "Matplotlib", "Streamlit"],
+    cvTools: ["Python", "pandas", "Plotly", "Matplotlib", "Streamlit"],
+    summary:
+      "An end-to-end Python profit-leak analysis and public interactive Streamlit dashboard investigating 9,994 retail order lines ($2.30M sales, $286K profit) to uncover where revenue grows while profit disappears.",
+    bulletPoints: [
+      "Analyzed 9,994 order lines ($2.30M sales, $286K profit, 12.5% margin, 2014–2017) and found 1,393 orders discounted 30%+ generated –$135.4K in losses, with margins collapsing from +29.5% (0% discount) to –119.2% (>50%).",
+      "Pinpointed Central (–$52.4K) and East (–$42.1K) as 70% of deep-discount losses, plus loss-making sub-categories (Tables –$17.7K, Bookcases –$3.5K) and top 4 losing states (TX, OH, PA, IL; >$70K combined loss).",
+      "Built and deployed an interactive Streamlit dashboard with Plotly charts, KPI cards, and multi-dimensional filters (Year, Region, Category, Segment, Discount Range) alongside a 20% discount-cap recommendation."
+    ],
+    cvBullets: [
+      "Analyzed 9,994 retail orders ($2.30M sales, $286K profit) in Python/pandas; found 1,393 orders discounted 30%+ caused –$135.4K in losses (Central & East: 70%) and flagged Tables (–$17.7K) and 4 losing states (TX, OH, PA, IL; >$70K loss).",
+      "Deployed a public Streamlit & Plotly dashboard with dynamic filters (Year, Region, Category, Segment, Discount) and recommended a 20% discount cap and regional pricing audit."
+    ],
+    whatItShows: "End-to-end Python analytics, profit-leak root-cause investigation, interactive web app deployment and executive recommendations.",
+    chart: {
+      kind: "profit-leak",
+      sales: "$2.30M",
+      profit: "$286K",
+      discountLoss: "-$135K",
+      margin: "12.5% margin",
+      centralEastShare: 70,
+      orderLines: "9,994",
+      filters: ["Year", "Region", "Category", "Segment", "Discount"]
+    },
+    details: {
+      overview:
+        "An end-to-end Python data analytics project investigating 9,994 retail order lines (2014–2017) to pinpoint hidden profit leaks across discounts, product sub-categories, and states, paired with a public Streamlit dashboard.",
+      methodology: [
+        "Cleaned and analyzed 9,994 Superstore order lines in Python using pandas and generated publication-ready charts with Matplotlib and Plotly.",
+        "Segmented profit margins across discount bands (0% to >50%), regional discount exposure, product sub-categories, state-level P&L, and 2014–2017 annual trends (+51% sales, +89% profit).",
+        "Built and deployed an interactive Streamlit web app with live KPI cards and filters for Year, Region, Category, Segment, and Discount Range."
+      ],
+      keyFindings: [
+        "Profit turns negative past ~20% discount: 1,393 orders discounted 30%+ (14% of orders) lost –$135.4K, wiping out nearly half of net profit ($286.4K).",
+        "Central (–$52.4K) and East (–$42.1K) absorbed 70% of deep-discount losses; Texas (–$25.7K), Ohio (–$17.0K), Pennsylvania (–$15.6K), and Illinois (–$12.6K) drove >$70K in combined losses.",
+        "Furniture generated $742K in sales at only 2.5% margin, dragged down by Tables (–$17.7K, which earn +$13.0K when discounts stay below 30%)."
       ]
     }
   },
@@ -284,12 +336,12 @@ export const competencies = [
   },
   {
     category: "Data & Reporting",
-    cvLine: "Advanced Excel, Power BI dashboards, SQL queries, Python (basics, from HDNB bootcamp), data entry, data-driven reporting",
+    cvLine: "Advanced Excel, Power BI dashboards, SQL queries, Python (pandas, Plotly, Matplotlib, Streamlit), data-driven reporting",
     items: [
       "Advanced Excel",
       "Power BI (DAX, dashboards)",
       "SQL queries",
-      "Python (basics)",
+      "Python (pandas, Plotly, Streamlit)",
       "Data entry",
       "Data-driven reporting"
     ]
@@ -309,11 +361,12 @@ export const competencies = [
   },
   {
     category: "Tools",
-    cvLine: "Microsoft 365 (Excel, PowerPoint), Google Workspace, Power BI, Crystal Ball, AI tools (Gemini, ChatGPT, Claude)",
+    cvLine: "Microsoft 365 (Excel, PowerPoint), Power BI, Python/Streamlit, GitHub, Crystal Ball, AI tools (Gemini, ChatGPT, Claude)",
     items: [
       "Microsoft 365 (Word, Excel, PowerPoint)",
       "Google Workspace",
       "Power BI",
+      "Python / Streamlit & GitHub",
       "Crystal Ball",
       "AI tools (Gemini, ChatGPT, Claude)"
     ]
