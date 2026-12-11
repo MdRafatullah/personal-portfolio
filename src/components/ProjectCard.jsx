@@ -155,6 +155,72 @@ function DashboardChart({ chart }) {
   );
 }
 
+function ProfitLeakChart({ chart }) {
+  return (
+    <div className="rounded-xl border border-hairline bg-raised p-4">
+      <div className="flex items-baseline justify-between gap-2 pb-3 border-b border-hairline">
+        <span className="text-xs text-ink-secondary">Profit-leak diagnostic summary</span>
+        <span className="font-mono text-xs font-medium text-accent tabular-nums text-right">
+          {chart.margin}
+        </span>
+      </div>
+
+      {/* KPI Figures Grid */}
+      <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="rounded-lg border border-hairline bg-surface p-3">
+          <span className="block text-[11px] text-ink-muted">Total sales</span>
+          <span className="mt-1 block font-mono text-lg font-medium text-ink tabular-nums">
+            {chart.sales}
+          </span>
+        </div>
+        <div className="rounded-lg border border-hairline bg-surface p-3">
+          <span className="block text-[11px] text-ink-muted">Total profit</span>
+          <span className="mt-1 block font-mono text-lg font-medium text-ink tabular-nums">
+            {chart.profit}
+          </span>
+        </div>
+        <div className="rounded-lg border border-hairline bg-surface p-3">
+          <span className="block text-[11px] text-ink-muted">30%+ disc. loss</span>
+          <span className="mt-1 block font-mono text-lg font-medium text-accent tabular-nums">
+            {chart.discountLoss}
+          </span>
+        </div>
+      </div>
+
+      {/* Regional Deep-Discount Loss Share Bar */}
+      <div className="mt-4 pt-3 border-t border-hairline">
+        <div className="flex items-baseline justify-between text-xs mb-1.5">
+          <span className="text-ink-secondary">Deep-discount loss share (Central &amp; East)</span>
+          <span className="font-mono text-ink tabular-nums">
+            {chart.centralEastShare}%
+          </span>
+        </div>
+        <div className="flex h-2.5 w-full rounded overflow-hidden bg-page border border-hairline">
+          <div
+            className="h-full bg-accent"
+            style={{ width: `${chart.centralEastShare}%` }}
+            title={`Central and East account for ${chart.centralEastShare}% of 30%+ discount losses`}
+          />
+          <div
+            className="h-full bg-ink-muted/25"
+            style={{ width: `${100 - chart.centralEastShare}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Filters Coverage */}
+      <div className="mt-3 pt-3 border-t border-hairline flex flex-wrap items-baseline justify-between gap-2 text-xs">
+        <span className="text-ink-muted">
+          Filtered by {chart.filters.join(", ").toLowerCase()}
+        </span>
+        <span className="font-mono text-ink-secondary tabular-nums">
+          {chart.orderLines} orders
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function ProjectCard({ project, onOpenDetails }) {
   return (
     <article className="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6">
@@ -162,6 +228,8 @@ function ProjectCard({ project, onOpenDetails }) {
         {/* Data Visual Moment */}
         {project.chart.kind === "valuation" ? (
           <ValuationChart chart={project.chart} />
+        ) : project.chart.kind === "profit-leak" ? (
+          <ProfitLeakChart chart={project.chart} />
         ) : (
           <DashboardChart chart={project.chart} />
         )}
@@ -227,6 +295,18 @@ function ProjectCard({ project, onOpenDetails }) {
           <span>{project.liveLabel}</span>
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
         </a>
+
+        {project.repoUrl && (
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-hairline bg-raised px-3.5 text-sm font-medium text-ink transition-colors duration-150 hover:bg-page active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <span>{project.repoLabel || "GitHub"}</span>
+            <ArrowUpRight className="h-4 w-4 text-ink-secondary" strokeWidth={1.5} />
+          </a>
+        )}
 
         <button
           type="button"
